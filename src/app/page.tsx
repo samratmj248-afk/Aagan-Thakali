@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AnnouncementBar } from "@/components/announcement-bar";
+import { GuestReviews } from "@/components/guest-reviews";
 import { PushOptIn } from "@/components/push-opt-in";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 
@@ -72,35 +73,36 @@ export default function Home() {
           <div className="home-hero-copy">
             <p className="eyebrow">
               <span aria-hidden="true" />
-              THAKALI HOSPITALITY · DHANGADHI, KAILALI
+              आँगन · DHANGADHI, SUDURPASHCHIM
             </p>
             <h1>
-              Rooted in the <span>West.</span>
+              A courtyard <span>table,</span>
               <br />
-              Made for <em>gathering.</em>
+              warm from <em>our kitchen.</em>
             </h1>
             <p className="hero-description">
-              Aagan Thakali brings a warm table to Dhangadhi, celebrating
-              Thakali hospitality and the food stories of Sudurpashchim—with a
-              special nod to Mahendranagar.
+              In Nepali, <em>aagan</em> is the open courtyard where family and
+              neighbors gather first. At Aagan Thakali in Dhangadhi, we bring
+              that same unhurried warmth to every Thakali khana and
+              Sudurpaschimeli dish.
             </p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/menu">
                 Explore the menu <span aria-hidden="true">↗</span>
               </Link>
               <Link className="text-link" href="/contact">
-                Plan a visit <span aria-hidden="true">↗</span>
+                Book a table <span aria-hidden="true">↗</span>
               </Link>
             </div>
             <div className="hero-location">
               <span className="location-dot" aria-hidden="true" />
-              <span>Dhangadhi, Kailali · Sudurpashchim, Nepal</span>
+              <span>Uttar Mukhe Marg, Dhangadhi · Sudurpashchim Province</span>
             </div>
           </div>
           <div
             className="home-hero-image"
             role="img"
-            aria-label="A colorful Nepali meal arranged for sharing"
+            aria-label="AAGAN Thakali & Restaurant storefront in Dhangadhi"
           >
             <div className="hero-image-overlay" />
             <div className="hero-image-badge">
@@ -243,6 +245,23 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section id="aagan-meaning" className="aagan-meaning-section content-container" aria-label="The meaning of Aagan">
+          <div className="aagan-meaning-card">
+            <p className="eyebrow">
+              <span aria-hidden="true" /> आँगन · THE COURTYARD IN FRONT OF YOU
+            </p>
+            <h2>
+              Everything warm, <em>right in front of you.</em>
+            </h2>
+            <p>
+              In Nepali, <strong>Aagan (आँगन)</strong> is the open courtyard at
+              the front of the home—where guests are welcomed first, families
+              gather, and freshly cooked Thakali meals are shared openly at your
+              table.
+            </p>
+          </div>
+        </section>
+        <GuestReviews />
       </main>
       <SiteFooter />
     </>

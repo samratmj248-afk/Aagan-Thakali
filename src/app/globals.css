@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #231c1a;
-  --forest: #4a2835;
-  --forest-deep: #321b27;
-  --cream: #faf5ed;
-  --paper: #fffcf7;
-  --clay: #9e4f3b;
-  --saffron: #c49a52;
-  --muted: #6e635d;
-  --line: rgba(35, 28, 26, 0.12);
+  --ink: #1e241f;
+  --forest: #18421f;
+  --forest-deep: #0f2b14;
+  --cream: #faf7f0;
+  --paper: #ffffff;
+  --clay: #b3543a;
+  --saffron: #f5b942;
+  --muted: #5e665f;
+  --line: rgba(24, 66, 31, 0.12);
 }
 
 @theme inline {
@@ -78,9 +78,9 @@ p {
   position: sticky;
   z-index: 20;
   top: 0;
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 252, 247, 0.9);
-  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--forest);
+  color: #ffffff;
 }
 
 .site-header-inner {
@@ -734,35 +734,81 @@ p {
 
 .site-footer-inner {
   display: flex;
+  flex-direction: column;
   width: min(1320px, calc(100% - 72px));
-  min-height: 142px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 26px;
+  padding-block: 48px 32px;
+  gap: 32px;
   margin-inline: auto;
 }
 
-.site-footer-inner > p {
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 36px;
+}
+
+.footer-tagline {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.footer-desc {
   margin: 0;
-  color: #49564f;
-  font-size: 0.8rem;
-  font-weight: 700;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 0.85rem;
   line-height: 1.6;
 }
 
-.site-footer-inner > p span,
+.footer-col-title {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.footer-links-col,
+.footer-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.footer-links-col a:hover {
+  color: var(--forest);
+}
+
+.footer-info-col p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.site-footer-bottom {
+  width: min(1320px, calc(100% - 72px));
+  margin-inline: auto;
+  padding-block: 18px 26px;
+  border-top: 1px solid var(--line);
+}
+
 .copyright {
-  color: #87918a;
-  font-size: 0.65rem;
+  color: var(--muted);
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  color: #5b6860;
-  font-size: 0.73rem;
+@media (max-width: 768px) {
+  .site-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }
 
 .public-page {
@@ -1962,4 +2008,264 @@ p {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Guest Reviews Marquee (Left-to-Right) */
+.reviews-section {
+  padding-block: 72px 84px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.reviews-header {
+  margin-bottom: 36px;
+}
+
+.reviews-header h2 {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.reviews-header h2 em {
+  color: var(--clay);
+  font-style: normal;
+}
+
+.reviews-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 20px;
+}
+
+.reviews-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  animation: reviews-scroll-ltr 48s linear infinite;
+}
+
+.reviews-marquee:hover .reviews-track {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-scroll-ltr {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.review-card {
+  position: relative;
+  flex: 0 0 310px;
+  background: #fdf8ef;
+  border: 1px solid rgba(158, 79, 59, 0.22);
+  border-radius: 6px;
+  padding: 14px 14px 16px;
+  box-shadow: 0 12px 28px rgba(35, 28, 26, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-card.tilt-left {
+  transform: rotate(-1.2deg);
+}
+
+.review-card.tilt-right {
+  transform: rotate(1.2deg);
+}
+
+.review-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 18px 36px rgba(35, 28, 26, 0.14);
+}
+
+.review-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 64px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: rgba(212, 168, 83, 0.35);
+  border: 1px solid rgba(212, 168, 83, 0.4);
+  border-radius: 2px;
+}
+
+.review-media {
+  position: relative;
+  height: 165px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.review-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.verified-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #1f4d2e;
+  color: #f5efe6;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.review-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #1f4d2e;
+  color: #fffcf7;
+  font-weight: 600;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.review-author h3 {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.review-location {
+  margin: 2px 0 0;
+  font-size: 0.7rem;
+  color: var(--clay);
+}
+
+.review-quote {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.review-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(35, 28, 26, 0.14);
+  font-size: 0.7rem;
+}
+
+.review-date {
+  color: var(--muted);
+}
+
+.review-stars {
+  color: #d49b27;
+  letter-spacing: 2px;
+  font-size: 0.82rem;
+}
+
+/* Forest Green Header & Gold Book Now CTA */
+.site-header .desktop-nav a {
+  color: rgba(255, 255, 255, 0.9);
+  transition: color 0.2s ease;
+}
+
+.site-header .desktop-nav a:hover {
+  color: var(--saffron);
+}
+
+.site-header .brand-copy strong,
+.site-header .brand-copy span {
+  color: #ffffff;
+}
+
+.site-header .header-cta {
+  background: var(--saffron);
+  color: var(--forest-deep);
+  border-color: var(--saffron);
+  font-weight: 600;
+  box-shadow: 0 0 18px rgba(245, 185, 66, 0.35);
+}
+
+.site-header .header-cta:hover {
+  background: #f9c964;
+  box-shadow: 0 0 24px rgba(245, 185, 66, 0.55);
+}
+
+/* Aagan Courtyard Meaning Section */
+.aagan-meaning-section {
+  padding-block: 56px 16px;
+}
+
+.aagan-meaning-card {
+  background: var(--forest);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 44px 48px;
+  box-shadow: 0 18px 40px rgba(24, 66, 31, 0.16);
+}
+
+.aagan-meaning-card .eyebrow {
+  color: var(--saffron);
+}
+
+.aagan-meaning-card h2 {
+  margin: 10px 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.aagan-meaning-card h2 em {
+  color: var(--saffron);
+  font-style: normal;
+}
+
+.aagan-meaning-card p {
+  margin: 0;
+  max-width: 62ch;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+/* Hero Storefront Image & Expressive Multi-Font Hero */
+.home-hero-image {
+  background-image: url("/aagan-hero.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  box-shadow: 0 24px 54px rgba(24, 66, 31, 0.22);
+}
+
+.home-hero-copy h1 span,
+.home-hero-copy h1 em {
+  font-family: var(--font-accent), var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
 }

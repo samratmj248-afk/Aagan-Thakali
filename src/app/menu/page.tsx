@@ -17,15 +17,15 @@ export default function MenuPage() {
       <AnnouncementBar />
       <main className="public-page menu-page">
         <section className="menu-page-hero content-container">
-          <p className="eyebrow"><span aria-hidden="true" /> A TASTE OF SUDURPASCHIM</p>
+          <p className="eyebrow"><span aria-hidden="true" /> AAGAN THAKALI · DHANGADHI</p>
           <h1>
-            A region full
+            Explore
             <br />
-            of <em>food stories.</em>
+            <em>our menu.</em>
           </h1>
           <p className="menu-page-intro">
-            From Thakali meals to Tharu dishes of the western plains, explore
-            flavors and food traditions connected to western Nepal.
+            Authentic Thakali khana, local chicken &amp; mutton specials,
+            tandoori dishes, momos, and refreshing drinks.
           </p>
         </section>
         <section className="menu-listing content-container" aria-label="Regional dishes">

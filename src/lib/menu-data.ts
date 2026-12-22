@@ -1,9 +1,10 @@
 export const menuCategories = [
   "All dishes",
-  "Thakali table",
-  "Far-West hills",
-  "Western Terai & Tharu",
-  "Across Nepal",
+  "Thakali & Local",
+  "Starters",
+  "Indian & Tandoori",
+  "Mo:Mo & Chowmein",
+  "Drinks & Tea",
 ] as const;
 
 export type MenuCategory = (typeof menuCategories)[number];
@@ -20,94 +21,147 @@ export type RegionalDish = {
 
 export const regionalDishes: RegionalDish[] = [
   {
-    name: "Thakali khana",
-    category: "Thakali table",
-    place: "Thakali tradition",
+    name: "Veg. Khana",
+    category: "Thakali & Local",
+    place: "Rs. 300/-",
     description:
-      "A balanced meal often built around rice, dal, seasonal vegetables, greens, and pickles; accompaniments vary.",
+      "Special Aagan Thakali Parikar with steamed rice, dal, seasonal vegetables, greens, and traditional pickles.",
     image:
       "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85",
   },
   {
-    name: "Dhido with gundruk",
-    category: "Far-West hills",
-    place: "Hills of western Nepal",
+    name: "Local Chicken Khana",
+    category: "Thakali & Local",
+    place: "Rs. 450/-",
     description:
-      "A hearty millet- or buckwheat-based dhido paired with tangy fermented leafy greens.",
+      "Authentic Thakali khana set served with slow-cooked local chicken curry, dal, greens, and ghee.",
     image:
-      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85",
   },
   {
-    name: "Dhikri",
-    category: "Western Terai & Tharu",
-    place: "Western Tharu food tradition",
+    name: "Mutton Khana",
+    category: "Thakali & Local",
+    place: "Rs. 450/-",
     description:
-      "Steamed rice-flour dumplings, traditionally served with chutney, lentils, or curry.",
+      "Rich, spiced mutton curry paired with our signature Thakali khana platter.",
     image:
-      "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=900&q=85",
   },
   {
-    name: "Chichar (Anadi rice)",
-    category: "Western Terai & Tharu",
-    place: "Western plains",
+    name: "Local Chicken Poleko",
+    category: "Thakali & Local",
+    place: "Rs. 699 / 1399 (Half/Full)",
     description:
-      "Steamed sticky rice made from Anadi, a traditional rice variety grown in Nepal’s western plains.",
+      "Char-grilled local chicken marinated in Himalayan herbs and spices.",
     image:
-      "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=85",
   },
   {
-    name: "Ghonghi",
-    category: "Western Terai & Tharu",
-    place: "Tharu food tradition",
+    name: "Special Mutton Hyakula",
+    category: "Thakali & Local",
+    place: "Rs. 900/-",
     description:
-      "Freshwater snails cooked with spices; recipes and serving styles differ between communities.",
-    note: "Contains freshwater snails. Ask about ingredients and cross-contact.",
-    image:
-      "https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    name: "Manda",
-    category: "Western Terai & Tharu",
-    place: "Regional dumpling",
-    description:
-      "A filled dumpling that may use meat or vegetable fillings, depending on local recipe.",
-    image:
-      "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    name: "Batuk",
-    category: "Across Nepal",
-    place: "Festival and home cooking",
-    description:
-      "A crisp, fried lentil patty enjoyed in different Nepali communities and food traditions.",
-    image:
-      "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    name: "Sekuwa",
-    category: "Across Nepal",
-    place: "Grilled meat tradition",
-    description:
-      "Meat marinated with spices and grilled; the meat used and seasoning vary by kitchen.",
+      "Traditional Nepalese spiced mutton rib/neck specialty, slow-cooked to perfection.",
     image:
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85",
   },
   {
-    name: "Terai fish curry",
-    category: "Western Terai & Tharu",
-    place: "Terai plains",
+    name: "Special Newari Khaja",
+    category: "Thakali & Local",
+    place: "Rs. 900/- (Veg Rs. 500/-)",
     description:
-      "A curry or fried preparation made with freshwater fish, often shaped by local catch and season.",
+      "Festive Newari platter with beaten rice (chiura), spiced meats, black soybeans, and achar.",
     image:
-      "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85",
   },
   {
-    name: "Dal bhat tarkari",
-    category: "Across Nepal",
-    place: "Everyday Nepali table",
+    name: "Paneer Chilly / Veg. Crispy",
+    category: "Starters",
+    place: "Rs. 390 / 300",
     description:
-      "Rice, lentil soup, and seasonal vegetable curry—a familiar meal with many regional variations.",
+      "Crispy paneer cubes or mixed vegetables tossed in house-made spicy garlic-chilly sauce.",
     image:
-      "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Bhatmash & Peanut Sadheko",
+    category: "Starters",
+    place: "Rs. 199 / 225",
+    description:
+      "Crunchy roasted soybeans or peanuts tossed with fresh onions, green chilies, mustard oil, and lemon.",
+    image:
+      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Chicken Chilly / Lollipop",
+    category: "Starters",
+    place: "Rs. 400 / 350",
+    description:
+      "Popular non-veg starters—juicy chicken chilly or crispy spiced chicken lollipops.",
+    image:
+      "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Mutton Tass / Chhoila",
+    category: "Starters",
+    place: "Rs. 485 / 480",
+    description:
+      "Savory pan-seared mutton tass or smoky spiced chhoila, a local favorite.",
+    image:
+      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Butter Chicken / Paneer Butter Masala",
+    category: "Indian & Tandoori",
+    place: "Rs. 440 / 425",
+    description:
+      "Creamy, rich tomato-butter gravy served with tender chicken or soft paneer cubes.",
+    image:
+      "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Special Tandury Chicken",
+    category: "Indian & Tandoori",
+    place: "Rs. 699 / 1350 (Half/Full)",
+    description:
+      "Smoky clay-oven roasted chicken marinated in yogurt and aromatic tandoori spices.",
+    image:
+      "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Mutton / Chicken Biryani",
+    category: "Indian & Tandoori",
+    place: "Rs. 455 / 399",
+    description:
+      "Fragrant basmati rice layered with spiced meat, caramelized onions, and herbs.",
+    image:
+      "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Steam / Jhol / C Mo:Mo",
+    category: "Mo:Mo & Chowmein",
+    place: "Rs. 199 – 325",
+    description:
+      "Handcrafted Veg or Non-Veg dumplings served steamed, fried, in tangy jhol, or chilly sauce.",
+    image:
+      "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Chowmein & Thukpa",
+    category: "Mo:Mo & Chowmein",
+    place: "Rs. 199 – 320",
+    description:
+      "Wok-tossed Veg, Chicken, Paneer, or Mix Chowmein and warming Himalayan Thukpa.",
+    image:
+      "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    name: "Tea, Coffee & Sweet Lassi",
+    category: "Drinks & Tea",
+    place: "Rs. 50 – 150",
+    description:
+      "Black Tea, Lemon Tea, Hot Lemon with Honey, Milk Coffee, Sweet Lassi, and cold drinks.",
+    image:
+      "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=85",
   },
 ];

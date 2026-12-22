@@ -77,6 +77,17 @@ export function MenuExplorer() {
                 <h2>{dish.name}</h2>
                 <p>{dish.description}</p>
                 {dish.note ? <p className="dish-note">{dish.note}</p> : null}
+                <a
+                  className="button button-primary"
+                  href={`https://wa.me/9779858426559?text=${encodeURIComponent(
+                    `Namaste Aagan Thakali! I would like to order: ${dish.name} (${dish.place}).`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ marginTop: "14px", display: "inline-flex" }}
+                >
+                  Order on WhatsApp <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </article>
           ))}

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Playfair_Display, Montserrat } from "next/font/google";
+import { Playfair_Display, Montserrat, Cormorant_Garamond } from "next/font/google";
 import { siteIsIndexable, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -15,6 +15,14 @@ const montserrat = Montserrat({
   subsets: ["latin"],
   weight: ["300", "400", "600"],
   variable: "--font-body",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  style: ["italic"],
+  variable: "--font-accent",
   display: "swap",
 });
 
@@ -74,21 +82,52 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    name: "Aagan Thakali",
+    name: "AAGAN Thakali And Restaurant",
     description:
-      "A warm gathering place in Dhangadhi, Kailali, celebrating Thakali hospitality and Far-West flavors inspired by Mahendranagar and Sudurpashchim.",
+      "Authentic Thakali cuisine in Dhangadhi, Kailali. Experience the rich flavors of Thakali and Sudurpaschimeli cuisine at our restaurant in the heart of Dhangadhi.",
     url: siteUrl,
-    servesCuisine: ["Thakali", "Nepali", "Far-West Nepali"],
+    telephone: "+977-985-8426559",
+    priceRange: "Rs 1–3,000",
+    servesCuisine: ["Thakali", "Sudurpaschimeli", "Nepali", "Far-West Nepali"],
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Uttar Mukhe Marg",
       addressLocality: "Dhangadhi",
-      addressRegion: "Kailali, Sudurpashchim",
+      addressRegion: "Sudurpashchim Province",
+      postalCode: "10900",
       addressCountry: "NP",
     },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        closes: "22:00",
+      },
+    ],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "3.1",
+      reviewCount: "42",
+    },
+    sameAs: [
+      "https://www.facebook.com/p/Aagan-Thakali-Restaurant-61578802837180/",
+      "https://www.tiktok.com/@aagan_thakali1?_r=1&_t=ZS-9CFfXgwZXEY",
+    ],
   };
 
   return (
-    <html lang="en" className={`${playfairDisplay.variable} ${montserrat.variable}`}>
+    <html
+      lang="en"
+      className={`${playfairDisplay.variable} ${montserrat.variable} ${cormorant.variable}`}
+    >
       <body>
         <script
           type="application/ld+json"
